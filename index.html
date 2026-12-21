@@ -29,70 +29,99 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 
   <script src="assets/js/theme.js?v=1"></script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=13">
+  <link rel="stylesheet" href="assets/css/styles.css?v=14">
+  <style>
+    body { position: relative; isolation: isolate; }
+    :root[data-theme="dark"] { --bg: #000; --header-bg: rgba(0,0,0,.96); }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) { --bg: #000; --header-bg: rgba(0,0,0,.96); }
+    }
+    .hero { position: relative; }
+    .hero .photo-circle { box-shadow: 0 0 36px rgba(128,128,128,.12); }
+    .hero .button { background: var(--bg); }
+    .hero .button.primary, .hero .button:hover { background: var(--text); color: var(--surface); }
+
+    :root { --reading-panel: rgba(232,233,235,.94); --reading-border: #cbd0d6; --reading-shadow: 0 12px 36px rgba(20,25,35,.07); }
+    :root[data-theme="dark"] { --reading-panel: rgba(34,37,42,.94); --reading-border: #3c424b; --reading-shadow: 0 12px 36px rgba(0,0,0,.24); }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) { --reading-panel: rgba(34,37,42,.94); --reading-border: #3c424b; --reading-shadow: 0 12px 36px rgba(0,0,0,.24); }
+    }
+    #sobre-mi, #experiencia, #contacto {
+      position: relative;
+      width: 100%;
+      margin-block: clamp(40px, 6vw, 80px);
+      border-top: 1px solid var(--reading-border);
+      background: var(--reading-panel);
+      border-bottom: 1px solid var(--reading-border);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+    }
+    #sobre-mi > .container, #experiencia > .container, #contacto > .container {
+      position: relative;
+    }
+    #experiencia .timeline article { border-color: var(--reading-border); }
+    #experiencia .timeline article:first-child { padding-top: 0; border-top: 0; }
+    #experiencia .timeline article:last-child { padding-bottom: 0; }
+  </style>
 </head>
 <body>
   <header class="site-header">
     <div class="container nav">
-      <a class="brand" href="#inicio">Diego Adones</a>
-      <div class="nav-right">
-        <nav class="nav-links" aria-label="Main navigation" data-label-es="Navegación principal" data-label-en="Main navigation">
-          <a href="#inicio" data-es="Perfil" data-en="Profile">Profile</a>
-          <a href="#experiencia" data-es="Experiencia" data-en="Experience">Experience</a>
-          <a href="#proyectos" data-es="Proyectos" data-en="Projects">Projects</a>
-          <a href="#contacto" data-es="Contacto" data-en="Contact">Contact</a>
-        </nav>
-        <div class="header-controls">
-          <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch to Spanish">ES</button>
-          <button class="theme-toggle" id="theme-toggle" type="button" role="switch" aria-checked="false" hidden>
-            <span data-es="Modo oscuro" data-en="Dark mode">Dark mode</span>
-            <span class="theme-switch" aria-hidden="true"></span>
-          </button>
-        </div>
+      <nav class="nav-links" aria-label="Main navigation" data-label-es="Navegación principal" data-label-en="Main navigation">
+        <a href="#sobre-mi" data-es="Perfil" data-en="Profile">Profile</a>
+        <a href="#experiencia" data-es="Experiencia" data-en="Experience">Experience</a>
+        <a href="#proyectos" data-es="Proyectos" data-en="Projects">Projects</a>
+        <a href="#contacto" data-es="Contacto" data-en="Contact">Contact</a>
+      </nav>
+      <div class="header-controls">
+        <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch to Spanish">ES</button>
+        <button class="theme-toggle" id="theme-toggle" type="button" role="switch" aria-checked="false" hidden>
+          <span data-es="Modo oscuro" data-en="Dark mode">Dark mode</span>
+          <span class="theme-switch" aria-hidden="true"></span>
+        </button>
       </div>
     </div>
   </header>
 
   <main>
     <section class="hero" id="inicio">
-      <div class="container hero-profile">
-        <div class="photo-circle">
-          <img src="assets/img/profile.jpg?v=2" alt="Photo of Diego Adones" data-alt-es="Foto de Diego Adones" data-alt-en="Photo of Diego Adones" width="600" height="600">
+      <div class="container hero-layout">
+        <div class="hero-profile">
+          <div class="photo-circle">
+            <img src="assets/img/profile.jpg?v=2" alt="Photo of Diego Adones" data-alt-es="Foto de Diego Adones" data-alt-en="Photo of Diego Adones">
+          </div>
+          <h1 class="hero-name">Diego Adones</h1>
+          <div class="profile-actions">
+            <a class="button primary cv-button" href="assets/cv/CV-Diego-Adones.pdf" target="_blank" rel="noopener"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg><span data-es="CV actualizado" data-en="Updated CV">Updated CV</span></a>
+            <a class="button" href="https://www.linkedin.com/in/diego-adones-l%C3%B3pez/" target="_blank" rel="noopener noreferrer"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span>LinkedIn</span></a>
+            <a class="button" href="https://github.com/dadones" target="_blank" rel="noopener noreferrer"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg><span>GitHub</span></a>
+          </div>
         </div>
-        <h1 class="hero-name">Diego Adones</h1>
-        <p class="hero-lead" data-es="Me interesa trabajar en la intersección entre economía aplicada, datos y toma de decisiones. Este portafolio reúne proyectos que muestran cómo abordo problemas de análisis, automatización, calidad de datos y comunicación de resultados." data-en="I am interested in working at the intersection of applied economics, data, and decision-making. This portfolio brings together work that shows how I approach analysis, automation, data quality, and the communication of results.">I am interested in working at the intersection of applied economics, data, and decision-making. This portfolio brings together work that shows how I approach analysis, automation, data quality, and the communication of results.</p>
-        <div class="profile-actions">
-          <a class="button primary cv-button" href="assets/cv/CV-Diego-Adones.pdf" target="_blank" rel="noopener"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg><span data-es="CV actualizado" data-en="Updated CV">Updated CV</span></a>
-          <a class="button" href="https://www.linkedin.com/in/diego-adones-l%C3%B3pez/" target="_blank" rel="noopener noreferrer"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span>LinkedIn</span></a>
-          <a class="button" href="https://github.com/dadones" target="_blank" rel="noopener noreferrer"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg><span>GitHub</span></a>
-        </div>
+      </div>
+    </section>
+
+    <section id="sobre-mi">
+      <div class="container">
+        <p class="section-intro" data-es="Me interesa trabajar en la intersección entre economía aplicada, datos y toma de decisiones. Este portafolio reúne proyectos que muestran cómo abordo problemas de análisis, automatización, calidad de datos y comunicación de resultados." data-en="I am interested in working at the intersection of applied economics, data, and decision-making. This portfolio brings together work that shows how I approach analysis, automation, data quality, and the communication of results.">I am interested in working at the intersection of applied economics, data, and decision-making. This portfolio brings together work that shows how I approach analysis, automation, data quality, and the communication of results.</p>
       </div>
     </section>
 
     <section id="experiencia">
       <div class="container">
-        <div class="section-head">
-          <p class="section-eyebrow"><span data-es="Experiencia" data-en="Experience">Experience</span></p>
-          <h2 data-es="Trayectoria" data-en="Career">Career</h2>
-        </div>
-
-        <div class="xp-list">
-          <article class="xp-card">
-            <img class="institution-logo" src="assets/img/logo-ses.png" alt="Undersecretariat of Social Evaluation logo" data-alt-es="Logo Subsecretaría de Evaluación Social" data-alt-en="Undersecretariat of Social Evaluation logo" width="192" height="192">
-            <div>
-              <p class="meta" data-es="Marzo – julio 2026" data-en="March – July 2026">March – July 2026</p>
-              <h3 data-es="Práctica profesional · Subsecretaría de Evaluación Social" data-en="Professional Internship · Undersecretariat of Social Evaluation">Professional Internship · Undersecretariat of Social Evaluation</h3>
-              <p data-es="Desarrollo de herramientas reproducibles para perfilado y análisis exploratorio de datos, generación de reportes y apoyo a la documentación de información administrativa." data-en="Development of reproducible tools for data profiling and exploratory data analysis, report generation, and documentation of administrative data.">Development of reproducible tools for data profiling and exploratory data analysis, report generation, and documentation of administrative data.</p>
-            </div>
+        <h2 data-es="Experiencia" data-en="Experience">Experience</h2>
+        <div class="timeline">
+          <article>
+            <img class="institution-logo" src="assets/img/logo-ses.png" alt="Undersecretariat of Social Evaluation logo" data-alt-es="Logo Subsecretaría de Evaluación Social" data-alt-en="Undersecretariat of Social Evaluation logo">
+            <p class="meta" data-es="Marzo – julio 2026" data-en="March – July 2026">March – July 2026</p>
+            <h3 data-es="Práctica profesional · Subsecretaría de Evaluación Social" data-en="Professional Internship · Undersecretariat of Social Evaluation">Professional Internship · Undersecretariat of Social Evaluation</h3>
+            <p data-es="Desarrollo de herramientas reproducibles para perfilado y análisis exploratorio de datos, generación de reportes y apoyo a la documentación de información administrativa." data-en="Development of reproducible tools for data profiling and exploratory data analysis, report generation, and documentation of administrative data.">Development of reproducible tools for data profiling and exploratory data analysis, report generation, and documentation of administrative data.</p>
           </article>
 
-          <article class="xp-card">
-            <img class="institution-logo" src="assets/img/logo-chilecompra.png" alt="ChileCompra logo" data-alt-es="Logo ChileCompra" data-alt-en="ChileCompra logo" width="192" height="192">
-            <div>
-              <p class="meta" data-es="Diciembre 2024 – febrero 2025" data-en="December 2024 – February 2025">December 2024 – February 2025</p>
-              <h3 data-es="Práctica intermedia · Dirección de Compras y Contrataciones Públicas" data-en="Internship · Public Procurement and Contracting Directorate">Internship · Public Procurement and Contracting Directorate</h3>
-              <p data-es="Análisis de información administrativa para la construcción del Índice de Gestión en Compras Públicas. Elaboración de reportes estadísticos con SQL, R y Quarto, apoyo en la documentación del índice y actualización de guías de uso de la plataforma ante cambios regulatorios en compras públicas." data-en="Analysis of administrative data for the development of the Public Procurement Management Index. Preparation of statistical reports using SQL, R, and Quarto, support for index documentation, and updates to platform user guides following regulatory changes in public procurement.">Analysis of administrative data for the development of the Public Procurement Management Index. Preparation of statistical reports using SQL, R, and Quarto, support for index documentation, and updates to platform user guides following regulatory changes in public procurement.</p>
-            </div>
+          <article>
+            <img class="institution-logo" src="assets/img/logo-chilecompra.png" alt="ChileCompra logo" data-alt-es="Logo ChileCompra" data-alt-en="ChileCompra logo">
+            <p class="meta" data-es="Diciembre 2024 – febrero 2025" data-en="December 2024 – February 2025">December 2024 – February 2025</p>
+            <h3 data-es="Práctica intermedia · Dirección de Compras y Contrataciones Públicas" data-en="Internship · Public Procurement and Contracting Directorate">Internship · Public Procurement and Contracting Directorate</h3>
+            <p data-es="Análisis de información administrativa para la construcción del Índice de Gestión en Compras Públicas. Elaboración de reportes estadísticos con SQL, R y Quarto, apoyo en la documentación del índice y actualización de guías de uso de la plataforma ante cambios regulatorios en compras públicas." data-en="Analysis of administrative data for the development of the Public Procurement Management Index. Preparation of statistical reports using SQL, R, and Quarto, support for index documentation, and updates to platform user guides following regulatory changes in public procurement.">Analysis of administrative data for the development of the Public Procurement Management Index. Preparation of statistical reports using SQL, R, and Quarto, support for index documentation, and updates to platform user guides following regulatory changes in public procurement.</p>
           </article>
         </div>
       </div>
@@ -100,10 +129,10 @@
 
     <section id="proyectos">
       <div class="container">
-        <div class="section-head">
+        <div class="projects-head">
           <p class="section-eyebrow"><span data-es="Proyectos" data-en="Projects">Projects</span></p>
           <h2 data-es="Trabajos seleccionados" data-en="Selected work">Selected work</h2>
-          <p class="section-lead" data-es="Herramientas que construyo para automatizar trabajo repetitivo y apoyar decisiones con datos e IA." data-en="Tools I build to automate repetitive work and support decisions with data and AI.">Tools I build to automate repetitive work and support decisions with data and AI.</p>
+          <p class="projects-lead" data-es="Herramientas que construyo para automatizar trabajo repetitivo y apoyar decisiones con datos e IA." data-en="Tools I build to automate repetitive work and support decisions with data and AI.">Tools I build to automate repetitive work and support decisions with data and AI.</p>
         </div>
 
         <div class="projects-grid">
@@ -134,17 +163,11 @@
 
     <section id="contacto">
       <div class="container">
-        <div class="section-head">
-          <p class="section-eyebrow"><span data-es="Contacto" data-en="Contact">Contact</span></p>
-          <h2 data-es="Conversemos" data-en="Let's talk">Let's talk</h2>
-        </div>
-
-        <div class="contact-box">
-          <p class="contact-email"><a href="mailto:dadones@fen.uchile.cl">dadones@fen.uchile.cl</a></p>
-          <div class="actions">
-            <a class="button primary" href="mailto:dadones@fen.uchile.cl"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="m22 6-10 7L2 6"/></svg><span data-es="Enviar correo" data-en="Send email">Send email</span></a>
-            <a class="button" href="https://github.com/dadones" target="_blank" rel="noopener noreferrer"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg><span>github.com/dadones</span></a>
-          </div>
+        <h2 data-es="Contacto" data-en="Contact">Contact</h2>
+        <p class="contact-email"><a href="mailto:dadones@fen.uchile.cl">dadones@fen.uchile.cl</a></p>
+        <div class="actions">
+          <a class="button primary" href="mailto:dadones@fen.uchile.cl"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="m22 6-10 7L2 6"/></svg><span data-es="Enviar correo" data-en="Send email">Send email</span></a>
+          <a class="button" href="https://github.com/dadones" target="_blank" rel="noopener noreferrer"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg><span>github.com/dadones</span></a>
         </div>
       </div>
     </section>
