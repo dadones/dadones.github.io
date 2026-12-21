@@ -1,114 +1,98 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Portafolio profesional: economía, análisis de datos y política pública.">
-  <title>Economía y Datos</title>
-  <script src="assets/js/theme.js?v=1"></script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=11">
-  <style>
-    body { position: relative; isolation: isolate; }
-    .page-particles { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
-    :root[data-theme="dark"] { --bg: #000; --header-bg: rgba(0,0,0,.96); }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme]) { --bg: #000; --header-bg: rgba(0,0,0,.96); }
-    }
-    .hero { position: relative; }
-    .hero .photo-circle { box-shadow: 0 0 36px rgba(128,128,128,.12); }
-    .hero .button { background: var(--bg); }
-    .hero .button.primary, .hero .button:hover { background: var(--text); color: var(--surface); }
+  <title>Diego Adones</title>
+  <meta name="description" content="Diego Adones: applied economics, data analysis and automation.">
+  <meta name="theme-color" content="#f3f1eb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0c0e" media="(prefers-color-scheme: dark)">
 
-    :root { --reading-panel: rgba(232,233,235,.94); --reading-border: #cbd0d6; --reading-shadow: 0 12px 36px rgba(20,25,35,.07); }
-    :root[data-theme="dark"] { --reading-panel: rgba(34,37,42,.94); --reading-border: #3c424b; --reading-shadow: 0 12px 36px rgba(0,0,0,.24); }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme]) { --reading-panel: rgba(34,37,42,.94); --reading-border: #3c424b; --reading-shadow: 0 12px 36px rgba(0,0,0,.24); }
-    }
-    #sobre-mi, #experiencia, #contacto {
-      position: relative;
-      width: 100%;
-      margin-block: clamp(40px, 6vw, 80px);
-      border-top: 1px solid var(--reading-border);
-      background: var(--reading-panel);
-      border-bottom: 1px solid var(--reading-border);
-      backdrop-filter: blur(3px);
-      -webkit-backdrop-filter: blur(3px);
-    }
-    #sobre-mi > .container, #experiencia > .container, #contacto > .container {
-      position: relative;
-    }
-    #experiencia .timeline article { border-color: var(--reading-border); }
-    #experiencia .timeline article:first-child { padding-top: 0; border-top: 0; }
-    #experiencia .timeline article:last-child { padding-bottom: 0; }
-    .text-enter { animation: text-enter 850ms cubic-bezier(.22,1,.36,1) both; }
-    @keyframes text-enter {
-      from { opacity: 0; transform: translateY(28px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-  </style>
+  <!-- Vista previa al compartir el enlace (LinkedIn, WhatsApp, etc.) -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dadones.cl/">
+  <meta property="og:title" content="Diego Adones">
+  <meta property="og:description" content="Applied economics, data analysis and automation.">
+  <meta property="og:image" content="https://dadones.cl/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Diego Adones · Applied economics, data and automation">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_CL">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Ícono de la pestaña -->
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <script src="assets/js/theme.js?v=1"></script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=13">
 </head>
 <body>
-  <canvas class="page-particles" id="page-particles" aria-hidden="true"></canvas>
   <header class="site-header">
     <div class="container nav">
-      <nav class="nav-links" aria-label="Navegación principal">
-        <a href="#sobre-mi" data-es="Perfil" data-en="Profile">Perfil</a>
-        <a href="#experiencia" data-es="Experiencia" data-en="Experience">Experiencia</a>
-        <a href="#proyectos" data-es="Proyectos" data-en="Projects">Proyectos</a>
-        <a href="#contacto" data-es="Contacto" data-en="Contact">Contacto</a>
-      </nav>
-      <div class="header-controls">
-        <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Cambiar a inglés">EN</button>
-        <button class="theme-toggle" id="theme-toggle" type="button" role="switch" aria-checked="false" hidden>
-          <span data-es="Modo oscuro" data-en="Dark mode">Modo oscuro</span>
-          <span class="theme-switch" aria-hidden="true"></span>
-        </button>
+      <a class="brand" href="#inicio">Diego Adones</a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Main navigation" data-label-es="Navegación principal" data-label-en="Main navigation">
+          <a href="#inicio" data-es="Perfil" data-en="Profile">Profile</a>
+          <a href="#experiencia" data-es="Experiencia" data-en="Experience">Experience</a>
+          <a href="#proyectos" data-es="Proyectos" data-en="Projects">Projects</a>
+          <a href="#contacto" data-es="Contacto" data-en="Contact">Contact</a>
+        </nav>
+        <div class="header-controls">
+          <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch to Spanish">ES</button>
+          <button class="theme-toggle" id="theme-toggle" type="button" role="switch" aria-checked="false" hidden>
+            <span data-es="Modo oscuro" data-en="Dark mode">Dark mode</span>
+            <span class="theme-switch" aria-hidden="true"></span>
+          </button>
+        </div>
       </div>
     </div>
   </header>
 
   <main>
     <section class="hero" id="inicio">
-      <div class="container hero-layout">
-        <div class="hero-profile">
-          <div class="photo-circle">
-            <img src="assets/img/profile.jpg?v=2" alt="Foto de perfil">
-          </div>
-          <div class="profile-actions">
-            <a class="button primary cv-button" href="assets/cv/CV-Diego-Adones.pdf" target="_blank" rel="noopener"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg><span data-es="CV actualizado" data-en="Updated CV">CV actualizado</span></a>
-            <button class="button" type="button"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span>LinkedIn</span></button>
-            <button class="button" type="button"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg><span>GitHub</span></button>
-          </div>
+      <div class="container hero-profile">
+        <div class="photo-circle">
+          <img src="assets/img/profile.jpg?v=2" alt="Photo of Diego Adones" data-alt-es="Foto de Diego Adones" data-alt-en="Photo of Diego Adones" width="600" height="600">
         </div>
-      </div>
-    </section>
-
-    <section id="sobre-mi">
-      <div class="container">
-        <p class="section-intro" data-es="Me interesa trabajar en la intersección entre economía aplicada, datos y toma de decisiones. Este portafolio reúne proyectos que muestran cómo abordo problemas de análisis, automatización, calidad de datos y comunicación de resultados." data-en="I am interested in working at the intersection of applied economics, data, and decision-making. This portfolio brings together work that shows how I approach analysis, automation, data quality, and the communication of results.">
-          Me interesa trabajar en la intersección entre economía aplicada, datos y toma de decisiones. Este portafolio reúne proyectos que muestran cómo abordo problemas de análisis, automatización, calidad de datos y comunicación de resultados.
-        </p>
+        <h1 class="hero-name">Diego Adones</h1>
+        <p class="hero-lead" data-es="Me interesa trabajar en la intersección entre economía aplicada, datos y toma de decisiones. Este portafolio reúne proyectos que muestran cómo abordo problemas de análisis, automatización, calidad de datos y comunicación de resultados." data-en="I am interested in working at the intersection of applied economics, data, and decision-making. This portfolio brings together work that shows how I approach analysis, automation, data quality, and the communication of results.">I am interested in working at the intersection of applied economics, data, and decision-making. This portfolio brings together work that shows how I approach analysis, automation, data quality, and the communication of results.</p>
+        <div class="profile-actions">
+          <a class="button primary cv-button" href="assets/cv/CV-Diego-Adones.pdf" target="_blank" rel="noopener"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg><span data-es="CV actualizado" data-en="Updated CV">Updated CV</span></a>
+          <a class="button" href="https://www.linkedin.com/in/diego-adones-l%C3%B3pez/" target="_blank" rel="noopener noreferrer"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span>LinkedIn</span></a>
+          <a class="button" href="https://github.com/dadones" target="_blank" rel="noopener noreferrer"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg><span>GitHub</span></a>
+        </div>
       </div>
     </section>
 
     <section id="experiencia">
       <div class="container">
-        <h2 data-es="Experiencia" data-en="Experience">Experiencia</h2>
-        <div class="timeline">
-          <article>
-            <img class="institution-logo" src="assets/img/logo-ses.png" alt="Logo Subsecretaría de Evaluación Social">
-            <p class="meta" data-es="Marzo – julio 2026" data-en="March – July 2026">Marzo – julio 2026</p>
-            <h3 data-es="Práctica profesional · Subsecretaría de Evaluación Social" data-en="Professional Internship · Undersecretariat of Social Evaluation">Práctica profesional · Subsecretaría de Evaluación Social</h3>
-            <p data-es="Desarrollo de herramientas reproducibles para perfilado y análisis exploratorio de datos, generación de reportes y apoyo a la documentación de información administrativa." data-en="Development of reproducible tools for data profiling and exploratory data analysis, report generation, and documentation of administrative data.">Desarrollo de herramientas reproducibles para perfilado y análisis exploratorio de datos, generación de reportes y apoyo a la documentación de información administrativa.</p>
+        <div class="section-head">
+          <p class="section-eyebrow"><span data-es="Experiencia" data-en="Experience">Experience</span></p>
+          <h2 data-es="Trayectoria" data-en="Career">Career</h2>
+        </div>
+
+        <div class="xp-list">
+          <article class="xp-card">
+            <img class="institution-logo" src="assets/img/logo-ses.png" alt="Undersecretariat of Social Evaluation logo" data-alt-es="Logo Subsecretaría de Evaluación Social" data-alt-en="Undersecretariat of Social Evaluation logo" width="192" height="192">
+            <div>
+              <p class="meta" data-es="Marzo – julio 2026" data-en="March – July 2026">March – July 2026</p>
+              <h3 data-es="Práctica profesional · Subsecretaría de Evaluación Social" data-en="Professional Internship · Undersecretariat of Social Evaluation">Professional Internship · Undersecretariat of Social Evaluation</h3>
+              <p data-es="Desarrollo de herramientas reproducibles para perfilado y análisis exploratorio de datos, generación de reportes y apoyo a la documentación de información administrativa." data-en="Development of reproducible tools for data profiling and exploratory data analysis, report generation, and documentation of administrative data.">Development of reproducible tools for data profiling and exploratory data analysis, report generation, and documentation of administrative data.</p>
+            </div>
           </article>
 
-          <article>
-            <img class="institution-logo" src="assets/img/logo-chilecompra.png" alt="Logo ChileCompra">
-            <p class="meta" data-es="Diciembre 2024 – febrero 2025" data-en="December 2024 – February 2025">Diciembre 2024 – febrero 2025</p>
-            <h3 data-es="Práctica intermedia · Dirección de Compras y Contrataciones Públicas" data-en="Internship · Public Procurement and Contracting Directorate">Práctica intermedia · Dirección de Compras y Contrataciones Públicas</h3>
-            <p data-es="Análisis de información administrativa para la construcción del Índice de Gestión en Compras Públicas. Elaboración de reportes estadísticos con SQL, R y Quarto, apoyo en la documentación del índice y actualización de guías de uso de la plataforma ante cambios regulatorios en compras públicas." data-en="Analysis of administrative data for the development of the Public Procurement Management Index. Preparation of statistical reports using SQL, R, and Quarto, support for index documentation, and updates to platform user guides following regulatory changes in public procurement.">Análisis de información administrativa para la construcción del Índice de Gestión en Compras Públicas. Elaboración de reportes estadísticos con SQL, R y Quarto, apoyo en la documentación del índice y actualización de guías de uso de la plataforma ante cambios regulatorios en compras públicas.</p>
+          <article class="xp-card">
+            <img class="institution-logo" src="assets/img/logo-chilecompra.png" alt="ChileCompra logo" data-alt-es="Logo ChileCompra" data-alt-en="ChileCompra logo" width="192" height="192">
+            <div>
+              <p class="meta" data-es="Diciembre 2024 – febrero 2025" data-en="December 2024 – February 2025">December 2024 – February 2025</p>
+              <h3 data-es="Práctica intermedia · Dirección de Compras y Contrataciones Públicas" data-en="Internship · Public Procurement and Contracting Directorate">Internship · Public Procurement and Contracting Directorate</h3>
+              <p data-es="Análisis de información administrativa para la construcción del Índice de Gestión en Compras Públicas. Elaboración de reportes estadísticos con SQL, R y Quarto, apoyo en la documentación del índice y actualización de guías de uso de la plataforma ante cambios regulatorios en compras públicas." data-en="Analysis of administrative data for the development of the Public Procurement Management Index. Preparation of statistical reports using SQL, R, and Quarto, support for index documentation, and updates to platform user guides following regulatory changes in public procurement.">Analysis of administrative data for the development of the Public Procurement Management Index. Preparation of statistical reports using SQL, R, and Quarto, support for index documentation, and updates to platform user guides following regulatory changes in public procurement.</p>
+            </div>
           </article>
         </div>
       </div>
@@ -116,23 +100,23 @@
 
     <section id="proyectos">
       <div class="container">
-        <div class="projects-head">
-          <p class="section-eyebrow"><span data-es="Proyectos" data-en="Projects">Proyectos</span></p>
-          <h2 data-es="Trabajos seleccionados" data-en="Selected work">Trabajos seleccionados</h2>
-          <p class="projects-lead" data-es="Herramientas que construyo para automatizar trabajo repetitivo y apoyar decisiones con datos e IA." data-en="Tools I build to automate repetitive work and support decisions with data and AI.">Herramientas que construyo para automatizar trabajo repetitivo y apoyar decisiones con datos e IA.</p>
+        <div class="section-head">
+          <p class="section-eyebrow"><span data-es="Proyectos" data-en="Projects">Projects</span></p>
+          <h2 data-es="Trabajos seleccionados" data-en="Selected work">Selected work</h2>
+          <p class="section-lead" data-es="Herramientas que construyo para automatizar trabajo repetitivo y apoyar decisiones con datos e IA." data-en="Tools I build to automate repetitive work and support decisions with data and AI.">Tools I build to automate repetitive work and support decisions with data and AI.</p>
         </div>
 
         <div class="projects-grid">
           <article class="project-card">
             <div class="project-media">
-              <img src="assets/img/proyectos/evaluacion-ia.jpg" alt="Bandeja de proyectos con la preevaluación hecha por IA" loading="lazy" width="1200" height="750">
+              <img src="assets/img/proyectos/evaluacion-ia.jpg" alt="Project inbox with the AI pre-evaluation" data-alt-es="Bandeja de proyectos con la preevaluación hecha por IA" data-alt-en="Project inbox with the AI pre-evaluation" loading="lazy" width="1200" height="750">
             </div>
             <div class="project-body">
               <h3 class="project-title">
-                <span data-es="Evaluación asistida por IA" data-en="AI-assisted evaluation">Evaluación asistida por IA</span>
-                <a class="project-arrow" href="https://poc-evaluacion-1038867240597.us-central1.run.app/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Evaluación asistida por IA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+                <span data-es="Evaluación asistida por IA" data-en="AI-assisted evaluation">AI-assisted evaluation</span>
+                <a class="project-arrow" href="https://poc-evaluacion-1038867240597.us-central1.run.app/" target="_blank" rel="noopener noreferrer" aria-label="Open AI-assisted evaluation" data-label-es="Abrir Evaluación asistida por IA" data-label-en="Open AI-assisted evaluation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
               </h3>
-              <p class="project-desc" data-es="Una aplicación para revisar postulaciones a un fondo de subsidios. La IA lee cada proyecto, revisa si cumple los requisitos y deja listo un borrador del informe; la persona a cargo lo revisa y toma la decisión final. También tiene un chat para preguntar sobre las bases y los proyectos. Es una prueba de concepto con datos ficticios." data-en="An app for reviewing applications to a grant program. The AI reads each project, checks whether it meets the requirements and drafts the report; the person in charge reviews it and makes the final call. It also has a chat to ask questions about the rules and the projects. It is a proof of concept with fictional data.">Una aplicación para revisar postulaciones a un fondo de subsidios. La IA lee cada proyecto, revisa si cumple los requisitos y deja listo un borrador del informe; la persona a cargo lo revisa y toma la decisión final. También tiene un chat para preguntar sobre las bases y los proyectos. Es una prueba de concepto con datos ficticios.</p>
+              <p class="project-desc" data-es="Una aplicación para revisar postulaciones a un fondo de subsidios. La IA lee cada proyecto, revisa si cumple los requisitos y deja listo un borrador del informe; la persona a cargo lo revisa y toma la decisión final. También tiene un chat para preguntar sobre las bases y los proyectos. Es una prueba de concepto con datos ficticios." data-en="An app for reviewing applications to a grant program. The AI reads each project, checks whether it meets the requirements and drafts the report; the person in charge reviews it and makes the final call. It also has a chat to ask questions about the rules and the projects. It is a proof of concept with fictional data.">An app for reviewing applications to a grant program. The AI reads each project, checks whether it meets the requirements and drafts the report; the person in charge reviews it and makes the final call. It also has a chat to ask questions about the rules and the projects. It is a proof of concept with fictional data.</p>
               <ul class="project-tags">
                 <li>Google Cloud</li>
                 <li>Vertex AI</li>
@@ -140,7 +124,7 @@
                 <li>SQL</li>
               </ul>
               <div class="project-actions">
-                <a class="project-button" href="https://poc-evaluacion-1038867240597.us-central1.run.app/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3Z"/></svg><span data-es="Ver demo" data-en="View demo">Ver demo</span></a>
+                <a class="project-button" href="https://poc-evaluacion-1038867240597.us-central1.run.app/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3Z"/></svg><span data-es="Ver demo" data-en="View demo">View demo</span></a>
               </div>
             </div>
           </article>
@@ -150,9 +134,17 @@
 
     <section id="contacto">
       <div class="container">
-        <h2 data-es="Contacto" data-en="Contact">Contacto</h2>
-        <div class="actions">
-          <a class="button primary" href="https://github.com/dadones" rel="noopener noreferrer"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg><span>github.com/dadones</span></a>
+        <div class="section-head">
+          <p class="section-eyebrow"><span data-es="Contacto" data-en="Contact">Contact</span></p>
+          <h2 data-es="Conversemos" data-en="Let's talk">Let's talk</h2>
+        </div>
+
+        <div class="contact-box">
+          <p class="contact-email"><a href="mailto:dadones@fen.uchile.cl">dadones@fen.uchile.cl</a></p>
+          <div class="actions">
+            <a class="button primary" href="mailto:dadones@fen.uchile.cl"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="m22 6-10 7L2 6"/></svg><span data-es="Enviar correo" data-en="Send email">Send email</span></a>
+            <a class="button" href="https://github.com/dadones" target="_blank" rel="noopener noreferrer"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg><span>github.com/dadones</span></a>
+          </div>
         </div>
       </div>
     </section>
@@ -165,137 +157,27 @@
   </footer>
 
   <script>
-    const toggle = document.getElementById('lang-toggle');
-    toggle.addEventListener('click', () => {
-      const lang = document.documentElement.lang === 'es' ? 'en' : 'es';
-      document.documentElement.lang = lang;
-      document.querySelectorAll('[data-es][data-en]').forEach(el => {
-        el.textContent = el.dataset[lang];
+    (() => {
+      const root = document.documentElement;
+      const toggle = document.getElementById('lang-toggle');
+      const key = 'portfolio-lang';
+      function apply(lang) {
+        root.lang = lang;
+        document.querySelectorAll('[data-es][data-en]').forEach(el => { el.textContent = el.dataset[lang]; });
+        document.querySelectorAll('[data-alt-es][data-alt-en]').forEach(el => { el.alt = lang === 'es' ? el.dataset.altEs : el.dataset.altEn; });
+        document.querySelectorAll('[data-label-es][data-label-en]').forEach(el => { el.setAttribute('aria-label', lang === 'es' ? el.dataset.labelEs : el.dataset.labelEn); });
+        toggle.textContent = lang === 'es' ? 'EN' : 'ES';
+        toggle.setAttribute('aria-label', lang === 'es' ? 'Cambiar a inglés' : 'Switch to Spanish');
+      }
+      // English is the default; remember the visitor's choice.
+      let saved = null;
+      try { saved = localStorage.getItem(key); } catch {}
+      if (saved === 'es') apply('es');
+      toggle.addEventListener('click', () => {
+        const lang = root.lang === 'es' ? 'en' : 'es';
+        apply(lang);
+        try { localStorage.setItem(key, lang); } catch {}
       });
-      toggle.textContent = lang === 'es' ? 'EN' : 'ES';
-      toggle.setAttribute('aria-label', lang === 'es' ? 'Cambiar a inglés' : 'Switch to Spanish');
-      document.title = lang === 'es' ? 'Economía y Datos' : 'Economics and Data';
-    });
-  </script>
-
-<script>
-    (() => {
-      const canvas = document.getElementById('page-particles');
-      const ctx = canvas.getContext('2d');
-      if (!ctx) return;
-      let width = 0, height = 0, particles = [], frame = null, last = null;
-      let ink = '17,17,17', dotOpacity = .28, linkOpacity = .12;
-      const pointer = { x: 0, y: 0, active: false };
-      function theme() {
-        const dark = document.documentElement.dataset.theme === 'dark' ||
-          (!document.documentElement.dataset.theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
-        ink = dark ? '255,255,255' : '17,17,17';
-        dotOpacity = dark ? .45 : .28;
-        linkOpacity = dark ? .22 : .12;
-        draw(0);
-      }
-      function resize() {
-        const nextWidth = window.innerWidth, nextHeight = window.innerHeight;
-        if (width === nextWidth && height === nextHeight) return;
-        const oldWidth = width, oldHeight = height;
-        width = nextWidth; height = nextHeight;
-        const ratio = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio);
-        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-        particles.forEach(p => { p.x *= width / oldWidth; p.y *= height / oldHeight; });
-        const count = Math.min(65, Math.max(28, Math.round(width * height / 20000)));
-        particles.length = Math.min(particles.length, count);
-        while (particles.length < count) {
-          const vx = (Math.random() < .5 ? -1 : 1) * (8 + Math.random() * 10);
-          const vy = (Math.random() < .5 ? -1 : 1) * (6 + Math.random() * 8);
-          particles.push({ x: Math.random() * width, y: Math.random() * height, vx, vy, baseVx: vx, baseVy: vy, radius: 2 + Math.random() * 2 });
-        }
-        draw(0);
-      }
-      function line(a, b, distance, limit, opacity) {
-        ctx.strokeStyle = 'rgba(' + ink + ',' + opacity * (1 - distance / limit) + ')';
-        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-      }
-      function draw(dt) {
-        ctx.clearRect(0, 0, width, height); ctx.lineWidth = 1.2;
-        particles.forEach(p => {
-          // Recover the original drift smoothly after leaving the interaction radius.
-          const recovery = 1 - Math.exp(-2 * dt);
-          p.vx += (p.baseVx - p.vx) * recovery;
-          p.vy += (p.baseVy - p.vy) * recovery;
-          if (pointer.active) {
-            const dx = p.x - pointer.x, dy = p.y - pointer.y;
-            const distance = Math.hypot(dx, dy);
-            if (distance < 150) {
-              const force = 220 * (1 - distance / 150) * dt;
-              p.vx += (distance > .01 ? dx / distance : 1) * force;
-              p.vy += (distance > .01 ? dy / distance : 0) * force;
-            }
-          }
-          const speed = Math.hypot(p.vx, p.vy);
-          if (speed > 100) { p.vx *= 100 / speed; p.vy *= 100 / speed; }
-          p.x = (p.x + p.vx * dt + width) % width;
-          p.y = (p.y + p.vy * dt + height) % height;
-          ctx.fillStyle = 'rgba(' + ink + ',' + dotOpacity + ')';
-          ctx.beginPath(); ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2); ctx.fill();
-        });
-        for (let i = 0; i < particles.length; i++) {
-          for (let j = i + 1; j < particles.length; j++) {
-            const distance = Math.hypot(particles[i].x - particles[j].x, particles[i].y - particles[j].y);
-            if (distance < 170) line(particles[i], particles[j], distance, 170, linkOpacity);
-          }
-          if (pointer.active) {
-            const distance = Math.hypot(particles[i].x - pointer.x, particles[i].y - pointer.y);
-            if (distance < 180) line(particles[i], pointer, distance, 180, linkOpacity * 1.5);
-          }
-        }
-      }
-      function animate(time) {
-        draw(last === null ? 0 : Math.min((time - last) / 1000, .05));
-        last = time; frame = requestAnimationFrame(animate);
-      }
-      function sync() {
-        if (frame !== null) cancelAnimationFrame(frame);
-        frame = null; last = null;
-        if (!document.hidden) frame = requestAnimationFrame(animate);
-      }
-      function track(event) {
-        pointer.x = event.clientX; pointer.y = event.clientY; pointer.active = true;
-      }
-      window.addEventListener('pointermove', track, { passive: true });
-      window.addEventListener('pointerdown', track, { passive: true });
-      window.addEventListener('pointerup', event => { if (event.pointerType !== 'mouse') pointer.active = false; });
-      window.addEventListener('pointercancel', () => { pointer.active = false; });
-      document.documentElement.addEventListener('pointerleave', () => { pointer.active = false; });
-      window.addEventListener('blur', () => { pointer.active = false; });
-      window.addEventListener('scroll', () => { pointer.active = false; }, { passive: true });
-      window.addEventListener('resize', resize, { passive: true });
-      document.addEventListener('visibilitychange', sync);
-      new MutationObserver(theme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', theme);
-      resize(); theme(); sync();
-    })();
-  </script>
-
-
-  <script>
-    (() => {
-      if (!('IntersectionObserver' in window)) return;
-      const elements = document.querySelectorAll(
-        '#sobre-mi .section-intro, #experiencia h2, #experiencia .meta, #experiencia h3, #experiencia article p:not(.meta), #proyectos .projects-head, #proyectos .project-card, #contacto h2, #contacto .actions'
-      );
-      const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('text-enter');
-          } else {
-            // Re-arm only after the text has completely left the viewport.
-            const rect = entry.target.getBoundingClientRect();
-            if (rect.bottom <= 0 || rect.top >= window.innerHeight) entry.target.classList.remove('text-enter');
-          }
-        });
-      }, { threshold: 0, rootMargin: '0px 0px -32px 0px' });
-      elements.forEach(element => observer.observe(element));
     })();
   </script>
 </body>
