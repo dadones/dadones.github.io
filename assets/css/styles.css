@@ -63,8 +63,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .photo-circle img { display: block; width: 100%; height: 100%; max-width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: center; border-radius: 50%; }
 h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
-.button { display: inline-block; padding: 11px 17px; border: 1px solid var(--text); border-radius: 0; text-decoration: none; font-size: 0.86rem; font-weight: 700; letter-spacing: 0.04em; transition: background 160ms ease, color 160ms ease; cursor: pointer; background: transparent; color: var(--text); }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 17px; border: 1px solid var(--text); border-radius: 0; text-decoration: none; font-size: 0.86rem; font-weight: 700; letter-spacing: 0.04em; transition: background 160ms ease, color 160ms ease; cursor: pointer; background: transparent; color: var(--text); }
 .button:hover { background: var(--text); color: var(--surface); }
+.btn-icon { flex: 0 0 auto; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .button.primary { background: var(--text); color: var(--surface); }
 .button.primary:hover { background: var(--accent); border-color: var(--accent); }
 .cv-button { margin: 0; }
@@ -91,7 +92,7 @@ h3 { margin: 0 0 12px; font-size: 1.45rem; line-height: 1.15; }
 .timeline article h3 { grid-row: auto; }
 .timeline article p:not(.meta) { margin: 0; color: var(--muted); }
 #contacto .section-intro { grid-column: 2; }
-#contacto .actions { margin-top: 28px; }
+#contacto .actions { margin-top: 0; align-self: center; }
 /* Proyectos */
 #proyectos { --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-family: var(--sans); }
 #proyectos .container { display: block; }

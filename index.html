@@ -8,7 +8,7 @@
   <meta name="description" content="Portafolio profesional: economía, análisis de datos y política pública.">
   <title>Economía y Datos</title>
   <script src="assets/js/theme.js?v=1"></script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=10">
+  <link rel="stylesheet" href="assets/css/styles.css?v=11">
   <style>
     body { position: relative; isolation: isolate; }
     .page-particles { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
@@ -77,9 +77,9 @@
             <img src="assets/img/profile.jpg" alt="Foto de perfil">
           </div>
           <div class="profile-actions">
-            <button class="button primary cv-button" type="button" data-es="CV actualizado" data-en="Updated CV">CV actualizado</button>
-            <button class="button" type="button">LinkedIn</button>
-            <button class="button" type="button">GitHub</button>
+            <button class="button primary cv-button" type="button"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg><span data-es="CV actualizado" data-en="Updated CV">CV actualizado</span></button>
+            <button class="button" type="button"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span>LinkedIn</span></button>
+            <button class="button" type="button"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg><span>GitHub</span></button>
           </div>
         </div>
       </div>
@@ -151,9 +151,8 @@
     <section id="contacto">
       <div class="container">
         <h2 data-es="Contacto" data-en="Contact">Contacto</h2>
-        <p class="section-intro" data-es="Para revisar código y proyectos públicos, visita mi perfil de GitHub. Otros datos de contacto no se publican directamente en este sitio." data-en="To review public code and projects, visit my GitHub profile. Other contact details are not published directly on this site.">Para revisar código y proyectos públicos, visita mi perfil de GitHub. Otros datos de contacto no se publican directamente en este sitio.</p>
         <div class="actions">
-          <a class="button primary" href="https://github.com/dadones" rel="noopener noreferrer">github.com/dadones</a>
+          <a class="button primary" href="https://github.com/dadones" rel="noopener noreferrer"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg><span>github.com/dadones</span></a>
         </div>
       </div>
     </section>
@@ -161,7 +160,7 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p data-es="© 2026. Portafolio profesional." data-en="© 2026. Professional portfolio.">© 2026. Portafolio profesional.</p>
+      <p>© 2026 dadones.cl</p>
     </div>
   </footer>
 
@@ -283,7 +282,7 @@
     (() => {
       if (!('IntersectionObserver' in window)) return;
       const elements = document.querySelectorAll(
-        '#sobre-mi .section-intro, #experiencia h2, #experiencia .meta, #experiencia h3, #experiencia article p:not(.meta), #proyectos .projects-head, #proyectos .project-card, #contacto h2, #contacto .section-intro, #contacto .actions'
+        '#sobre-mi .section-intro, #experiencia h2, #experiencia .meta, #experiencia h3, #experiencia article p:not(.meta), #proyectos .projects-head, #proyectos .project-card, #contacto h2, #contacto .actions'
       );
       const observer = new IntersectionObserver(entries => {
         entries.forEach(entry => {
