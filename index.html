@@ -8,12 +8,8 @@
   <meta name="description" content="Portafolio profesional: economía, análisis de datos y política pública.">
   <title>Economía y Datos</title>
   <script src="assets/js/theme.js?v=1"></script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=9">
+  <link rel="stylesheet" href="assets/css/styles.css?v=10">
   <style>
-    .construction-notice { padding: 12px 0; background: var(--surface); border-bottom: 1px solid var(--border); text-align: center; }
-    .construction-notice p { margin: 0; font-size: 0.9rem; font-weight: 700; }
-
-
     body { position: relative; isolation: isolate; }
     .page-particles { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
     :root[data-theme="dark"] { --bg: #000; --header-bg: rgba(0,0,0,.96); }
@@ -60,6 +56,7 @@
       <nav class="nav-links" aria-label="Navegación principal">
         <a href="#sobre-mi" data-es="Perfil" data-en="Profile">Perfil</a>
         <a href="#experiencia" data-es="Experiencia" data-en="Experience">Experiencia</a>
+        <a href="#proyectos" data-es="Proyectos" data-en="Projects">Proyectos</a>
         <a href="#contacto" data-es="Contacto" data-en="Contact">Contacto</a>
       </nav>
       <div class="header-controls">
@@ -71,12 +68,6 @@
       </div>
     </div>
   </header>
-
-  <aside class="construction-notice" aria-label="Estado del sitio">
-    <div class="container">
-      <p data-es="Sitio en construcción. Algunos contenidos y enlaces aún están en desarrollo." data-en="Site under construction. Some content and links are still being developed.">Sitio en construcción. Algunos contenidos y enlaces aún están en desarrollo.</p>
-    </div>
-  </aside>
 
   <main>
     <section class="hero" id="inicio">
@@ -118,6 +109,40 @@
             <p class="meta" data-es="Diciembre 2024 – febrero 2025" data-en="December 2024 – February 2025">Diciembre 2024 – febrero 2025</p>
             <h3 data-es="Práctica intermedia · Dirección de Compras y Contrataciones Públicas" data-en="Internship · Public Procurement and Contracting Directorate">Práctica intermedia · Dirección de Compras y Contrataciones Públicas</h3>
             <p data-es="Análisis de información administrativa para la construcción del Índice de Gestión en Compras Públicas. Elaboración de reportes estadísticos con SQL, R y Quarto, apoyo en la documentación del índice y actualización de guías de uso de la plataforma ante cambios regulatorios en compras públicas." data-en="Analysis of administrative data for the development of the Public Procurement Management Index. Preparation of statistical reports using SQL, R, and Quarto, support for index documentation, and updates to platform user guides following regulatory changes in public procurement.">Análisis de información administrativa para la construcción del Índice de Gestión en Compras Públicas. Elaboración de reportes estadísticos con SQL, R y Quarto, apoyo en la documentación del índice y actualización de guías de uso de la plataforma ante cambios regulatorios en compras públicas.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="proyectos">
+      <div class="container">
+        <div class="projects-head">
+          <p class="section-eyebrow"><span data-es="Proyectos" data-en="Projects">Proyectos</span></p>
+          <h2 data-es="Trabajos seleccionados" data-en="Selected work">Trabajos seleccionados</h2>
+          <p class="projects-lead" data-es="Herramientas que construyo para automatizar trabajo repetitivo y apoyar decisiones con datos e IA." data-en="Tools I build to automate repetitive work and support decisions with data and AI.">Herramientas que construyo para automatizar trabajo repetitivo y apoyar decisiones con datos e IA.</p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-media">
+              <img src="assets/img/proyectos/evaluacion-ia.jpg" alt="Bandeja de proyectos con la preevaluación hecha por IA" loading="lazy" width="1200" height="750">
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">
+                <span data-es="Evaluación asistida por IA" data-en="AI-assisted evaluation">Evaluación asistida por IA</span>
+                <a class="project-arrow" href="https://poc-evaluacion-1038867240597.us-central1.run.app/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Evaluación asistida por IA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+              </h3>
+              <p class="project-desc" data-es="Una aplicación para revisar postulaciones a un fondo de subsidios. La IA lee cada proyecto, revisa si cumple los requisitos y deja listo un borrador del informe; la persona a cargo lo revisa y toma la decisión final. También tiene un chat para preguntar sobre las bases y los proyectos. Es una prueba de concepto con datos ficticios." data-en="An app for reviewing applications to a grant program. The AI reads each project, checks whether it meets the requirements and drafts the report; the person in charge reviews it and makes the final call. It also has a chat to ask questions about the rules and the projects. It is a proof of concept with fictional data.">Una aplicación para revisar postulaciones a un fondo de subsidios. La IA lee cada proyecto, revisa si cumple los requisitos y deja listo un borrador del informe; la persona a cargo lo revisa y toma la decisión final. También tiene un chat para preguntar sobre las bases y los proyectos. Es una prueba de concepto con datos ficticios.</p>
+              <ul class="project-tags">
+                <li>Google Cloud</li>
+                <li>Vertex AI</li>
+                <li>AlloyDB</li>
+                <li>SQL</li>
+              </ul>
+              <div class="project-actions">
+                <a class="project-button" href="https://poc-evaluacion-1038867240597.us-central1.run.app/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3Z"/></svg><span data-es="Ver demo" data-en="View demo">Ver demo</span></a>
+              </div>
+            </div>
           </article>
         </div>
       </div>
@@ -258,7 +283,7 @@
     (() => {
       if (!('IntersectionObserver' in window)) return;
       const elements = document.querySelectorAll(
-        '#sobre-mi .section-intro, #experiencia h2, #experiencia .meta, #experiencia h3, #experiencia article p:not(.meta), #contacto h2, #contacto .section-intro, #contacto .actions'
+        '#sobre-mi .section-intro, #experiencia h2, #experiencia .meta, #experiencia h3, #experiencia article p:not(.meta), #proyectos .projects-head, #proyectos .project-card, #contacto h2, #contacto .section-intro, #contacto .actions'
       );
       const observer = new IntersectionObserver(entries => {
         entries.forEach(entry => {
