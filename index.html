@@ -29,7 +29,7 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 
   <script src="assets/js/theme.js?v=1"></script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=16">
+  <link rel="stylesheet" href="assets/css/styles.css?v=17">
   <style>
     body { position: relative; isolation: isolate; }
     :root[data-theme="dark"] { --bg: #000; --header-bg: rgba(0,0,0,.96); }
@@ -74,10 +74,13 @@
         <a href="#contacto" data-es="Contacto" data-en="Contact">Contact</a>
       </nav>
       <div class="header-controls">
-        <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch to Spanish">ES</button>
-        <button class="theme-toggle" id="theme-toggle" type="button" role="switch" aria-checked="false" hidden>
-          <span data-es="Modo oscuro" data-en="Dark mode">Dark mode</span>
-          <span class="theme-switch" aria-hidden="true"></span>
+        <button class="icon-toggle lang-toggle" id="lang-toggle" type="button" aria-label="Switch to Spanish" title="Switch to Spanish">
+          <svg class="icon-globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3Z"/></svg>
+          <span class="lang-code">ES</span>
+        </button>
+        <button class="icon-toggle theme-toggle" id="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode" title="Dark mode" data-label-es="Modo oscuro" data-label-en="Dark mode" hidden>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
         </button>
       </div>
     </div>
@@ -198,14 +201,22 @@
     (() => {
       const root = document.documentElement;
       const toggle = document.getElementById('lang-toggle');
+      const code = toggle.querySelector('.lang-code');
+      const themeBtn = document.getElementById('theme-toggle');
       const key = 'portfolio-lang';
       function apply(lang) {
         root.lang = lang;
         document.querySelectorAll('[data-es][data-en]').forEach(el => { el.textContent = el.dataset[lang]; });
         document.querySelectorAll('[data-alt-es][data-alt-en]').forEach(el => { el.alt = lang === 'es' ? el.dataset.altEs : el.dataset.altEn; });
-        document.querySelectorAll('[data-label-es][data-label-en]').forEach(el => { el.setAttribute('aria-label', lang === 'es' ? el.dataset.labelEs : el.dataset.labelEn); });
-        toggle.textContent = lang === 'es' ? 'EN' : 'ES';
-        toggle.setAttribute('aria-label', lang === 'es' ? 'Cambiar a inglés' : 'Switch to Spanish');
+        document.querySelectorAll('[data-label-es][data-label-en]').forEach(el => {
+          const label = lang === 'es' ? el.dataset.labelEs : el.dataset.labelEn;
+          el.setAttribute('aria-label', label);
+          if (el.classList.contains('icon-toggle')) el.title = label;
+        });
+        code.textContent = lang === 'es' ? 'EN' : 'ES';
+        const label = lang === 'es' ? 'Cambiar a inglés' : 'Switch to Spanish';
+        toggle.setAttribute('aria-label', label);
+        toggle.title = label;
       }
       // English is the default; remember the visitor's choice.
       let saved = null;
@@ -215,7 +226,13 @@
         const lang = root.lang === 'es' ? 'en' : 'es';
         apply(lang);
         try { localStorage.setItem(key, lang); } catch {}
+        toggle.classList.remove('is-animating');
+        void toggle.offsetWidth;            // reinicia la animación
+        toggle.classList.add('is-animating');
       });
+      toggle.addEventListener('animationend', e => { if (e.target.classList.contains('icon-globe')) toggle.classList.remove('is-animating'); });
+      // Activa la transición del sol/luna después de cargar, para que no gire al abrir la página.
+      window.addEventListener('load', () => setTimeout(() => themeBtn.classList.add('ready'), 60));
     })();
   </script>
 </body>
