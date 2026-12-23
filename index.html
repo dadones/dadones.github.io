@@ -29,7 +29,7 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 
   <script src="assets/js/theme.js?v=1"></script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=18">
+  <link rel="stylesheet" href="assets/css/styles.css?v=19">
   <style>
     body { position: relative; isolation: isolate; }
     :root[data-theme="dark"] { --bg: #000; --header-bg: rgba(0,0,0,.96); }
@@ -184,14 +184,26 @@
 
         <div class="projects-grid">
           <article class="project-card">
-            <div class="project-media">
-              <img src="assets/img/proyectos/practica-guitarra.jpg" alt="Guitar practice app icon" data-alt-es="Ícono de la aplicación de práctica de guitarra" data-alt-en="Guitar practice app icon" loading="lazy" width="1200" height="750">
+            <div class="project-media gallery-media">
+              <button class="gallery-main" type="button" aria-label="Open gallery" data-label-es="Abrir galería" data-label-en="Open gallery">
+                <img src="assets/img/proyectos/guitarra/01-partitura.png" alt="Score with fingering for both hands" width="2560" height="1411">
+                <span class="gallery-count">1 / 6</span>
+                <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+              </button>
+            </div>
+            <div class="gallery-thumbs">
+              <button class="gallery-thumb is-active" type="button" aria-current="true" data-full="assets/img/proyectos/guitarra/01-partitura.png" data-cap-es="Partitura con digitación de ambas manos" data-cap-en="Score with fingering for both hands" aria-label="Score with fingering for both hands" data-label-es="Partitura con digitación de ambas manos" data-label-en="Score with fingering for both hands"><img src="assets/img/proyectos/guitarra/thumbs/01-partitura.webp" alt="" loading="lazy" width="480" height="265"></button>
+              <button class="gallery-thumb" type="button" aria-current="false" data-full="assets/img/proyectos/guitarra/02-practica.png" data-cap-es="Práctica por fragmentos con tempo progresivo" data-cap-en="Section practice with progressive tempo" aria-label="Section practice with progressive tempo" data-label-es="Práctica por fragmentos con tempo progresivo" data-label-en="Section practice with progressive tempo"><img src="assets/img/proyectos/guitarra/thumbs/02-practica.webp" alt="" loading="lazy" width="480" height="265"></button>
+              <button class="gallery-thumb" type="button" aria-current="false" data-full="assets/img/proyectos/guitarra/03-diapason.png" data-cap-es="Entrenamiento del diapasón" data-cap-en="Fretboard training" aria-label="Fretboard training" data-label-es="Entrenamiento del diapasón" data-label-en="Fretboard training"><img src="assets/img/proyectos/guitarra/thumbs/03-diapason.webp" alt="" loading="lazy" width="480" height="265"></button>
+              <button class="gallery-thumb" type="button" aria-current="false" data-full="assets/img/proyectos/guitarra/04-teoria.png" data-cap-es="Lecciones de teoría musical" data-cap-en="Music theory lessons" aria-label="Music theory lessons" data-label-es="Lecciones de teoría musical" data-label-en="Music theory lessons"><img src="assets/img/proyectos/guitarra/thumbs/04-teoria.webp" alt="" loading="lazy" width="480" height="265"></button>
+              <button class="gallery-thumb" type="button" aria-current="false" data-full="assets/img/proyectos/guitarra/05-oido.png" data-cap-es="Entrenamiento auditivo de intervalos" data-cap-en="Interval ear training" aria-label="Interval ear training" data-label-es="Entrenamiento auditivo de intervalos" data-label-en="Interval ear training"><img src="assets/img/proyectos/guitarra/thumbs/05-oido.webp" alt="" loading="lazy" width="480" height="265"></button>
+              <button class="gallery-thumb" type="button" aria-current="false" data-full="assets/img/proyectos/guitarra/06-afinador.png" data-cap-es="Afinador por micrófono" data-cap-en="Microphone tuner" aria-label="Microphone tuner" data-label-es="Afinador por micrófono" data-label-en="Microphone tuner"><img src="assets/img/proyectos/guitarra/thumbs/06-afinador.webp" alt="" loading="lazy" width="480" height="265"></button>
             </div>
             <div class="project-body">
               <h3 class="project-title">
                 <span data-es="Asistente de práctica para guitarra" data-en="Guitar practice assistant">Guitar practice assistant</span>
               </h3>
-              <p class="project-desc" data-es="Aplicación de escritorio en Python para aprender guitarra fingerstyle. Lee tablaturas, MIDI y Guitar Pro, calcula la digitación de ambas manos con programación dinámica (Viterbi) y escucha por el micrófono para seguir lo que tocas, con detección de tono YIN y síntesis Karplus-Strong. Organiza el estudio con práctica deliberada y repetición espaciada." data-en="Python desktop app for learning fingerstyle guitar. It reads tablature, MIDI and Guitar Pro files, computes the fingering for both hands with dynamic programming (Viterbi) and listens through the microphone to follow what you play, using YIN pitch detection and Karplus-Strong synthesis. Practice is organized around deliberate practice and spaced repetition.">Python desktop app for learning fingerstyle guitar. It reads tablature, MIDI and Guitar Pro files, computes the fingering for both hands with dynamic programming (Viterbi) and listens through the microphone to follow what you play, using YIN pitch detection and Karplus-Strong synthesis. Practice is organized around deliberate practice and spaced repetition.</p>
+              <p class="project-desc" data-es="Aplicación de escritorio en Python para aprender guitarra fingerstyle. Lee tablaturas, MIDI y Guitar Pro, calcula la digitación de ambas manos con programación dinámica (Viterbi) y escucha por el micrófono para seguir lo que tocas, con detección de tono YIN y síntesis Karplus-Strong." data-en="Python desktop app for learning fingerstyle guitar. It reads tablature, MIDI and Guitar Pro files, computes the fingering for both hands with dynamic programming (Viterbi) and listens through the microphone to follow what you play, using YIN pitch detection and Karplus-Strong synthesis.">Python desktop app for learning fingerstyle guitar. It reads tablature, MIDI and Guitar Pro files, computes the fingering for both hands with dynamic programming (Viterbi) and listens through the microphone to follow what you play, using YIN pitch detection and Karplus-Strong synthesis.</p>
               <ul class="project-tags">
                 <li>Python</li>
                 <li>NumPy</li>
@@ -202,6 +214,15 @@
             </div>
           </article>
         </div>
+        <dialog class="lightbox" id="lightbox" aria-label="Image gallery" data-label-es="Galería de imágenes" data-label-en="Image gallery">
+          <button class="lb-close" type="button" aria-label="Close" data-label-es="Cerrar" data-label-en="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+          <button class="lb-prev" type="button" aria-label="Previous image" data-label-es="Imagen anterior" data-label-en="Previous image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+          <figure>
+            <img id="lb-img" src="" alt="">
+            <figcaption id="lb-cap"></figcaption>
+          </figure>
+          <button class="lb-next" type="button" aria-label="Next image" data-label-es="Imagen siguiente" data-label-en="Next image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+        </dialog>
       </div>
     </section>
 
@@ -259,6 +280,58 @@
       toggle.addEventListener('animationend', e => { if (e.target.classList.contains('icon-globe')) toggle.classList.remove('is-animating'); });
       // Activa la transición del sol/luna después de cargar, para que no gire al abrir la página.
       window.addEventListener('load', () => setTimeout(() => themeBtn.classList.add('ready'), 60));
+    })();
+  </script>
+  <script>
+    (() => {
+      const thumbs = [...document.querySelectorAll('.gallery-thumb')];
+      if (!thumbs.length) return;
+      const main = document.querySelector('.gallery-main');
+      const mainImg = main.querySelector('img');
+      const count = main.querySelector('.gallery-count');
+      const dlg = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lb-img');
+      const lbCap = document.getElementById('lb-cap');
+      let i = 0;
+      const cap = t => document.documentElement.lang === 'es' ? t.dataset.capEs : t.dataset.capEn;
+      function show(n) {
+        i = (n + thumbs.length) % thumbs.length;
+        const t = thumbs[i];
+        mainImg.src = t.dataset.full;
+        mainImg.alt = cap(t);
+        count.textContent = `${i + 1} / ${thumbs.length}`;
+        thumbs.forEach((b, k) => { b.classList.toggle('is-active', k === i); b.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+        if (dlg.open) {
+          lbImg.src = t.dataset.full;
+          lbImg.alt = cap(t);
+          lbCap.textContent = `${cap(t)} · ${i + 1} / ${thumbs.length}`;
+          lbImg.classList.remove('lb-enter'); void lbImg.offsetWidth; lbImg.classList.add('lb-enter');
+        }
+      }
+      thumbs.forEach((t, k) => t.addEventListener('click', () => show(k)));
+      main.addEventListener('click', () => {
+        if (typeof dlg.showModal !== 'function') { window.open(thumbs[i].dataset.full, '_blank', 'noopener'); return; }
+        dlg.showModal();
+        show(i);
+      });
+      dlg.querySelector('.lb-prev').addEventListener('click', () => show(i - 1));
+      dlg.querySelector('.lb-next').addEventListener('click', () => show(i + 1));
+      dlg.querySelector('.lb-close').addEventListener('click', () => dlg.close());
+      dlg.addEventListener('click', e => { if (e.target === dlg || e.target.tagName === 'FIGURE') dlg.close(); });
+      dlg.addEventListener('keydown', e => {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); show(i - 1); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); show(i + 1); }
+      });
+      let x0 = null;
+      dlg.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+      dlg.addEventListener('touchend', e => {
+        if (x0 === null) return;
+        const dx = e.changedTouches[0].clientX - x0;
+        if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1));
+        x0 = null;
+      });
+      // Mantiene los textos de la galería en el idioma elegido.
+      document.getElementById('lang-toggle').addEventListener('click', () => show(i));
     })();
   </script>
 </body>
